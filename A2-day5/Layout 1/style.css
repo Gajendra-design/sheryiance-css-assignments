@@ -1,0 +1,235 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html,body{
+    width: 100%;
+    height: 100%;
+}
+
+.container{
+    display: flex;
+    height: 100%;
+    width: 100%;
+}
+
+.left{
+    width: 50%;
+    height: 100%;
+    background-color: beige;
+    display: flex;
+    flex-direction: column; 
+}
+
+.right{
+    width: 50%;
+    height: 100%;
+    background-color: rgb(250, 39, 74);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#insect{
+    background: transparent;
+    width: 25%;
+    height: 80%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    filter: drop-shadow(0 15px 10px rgba(0, 0, 0, 0.5));
+}
+
+.nav-left{
+    display: flex;
+    width: 100%;
+    justify-content: space-around;
+    align-items: center;
+    padding: 2rem 0;
+}
+
+#logo{
+    font-size: 5rem;
+    text-transform: capitalize;
+}
+
+.Search-container{
+    border: transparent;
+    border-radius: 1.5rem;
+    padding: 0.5rem 1rem;
+    background-color: rgb(218, 213, 213);
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+}
+
+.Search-container i{
+    margin-right: 10px;
+}
+
+.Search-container input{
+    background: transparent;
+    outline: none;
+    border: none;
+    font-size: 1.5rem;   
+}
+
+.left-container{
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 0rem;
+    height: 80%;
+}
+
+.left-vertical-text{
+    transform: rotate(-90deg);
+    font-size: 5rem;
+    font-weight: 800;
+}
+
+.left-container ul{
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    list-style: disc;   /*it will not going to be applied because li has display flex so it will intrupt the natural flow and if we have displa list-style then it will work but our items will be aide by side*/
+    width: 20%;
+}
+
+.left-container ul li::marker{
+    color: red;
+    font-size: 1.5rem;
+}
+
+.left-container ul li{
+    display: flex;
+    flex-direction: column;
+    font-size: 1.2rem;
+    border-bottom: 0.01px solid black;
+    padding-bottom: 0.8rem;
+    position: relative;  /*don't forget to add relative position to ul because we are adding psudo element which has position absolute */
+}
+
+/* Think of ::before as a "ghost" element. It creates a virtual child at the very beginning of your <li> without you having to type it into your HTML. */
+
+.left-container ul li::before{
+    content: ".";
+    position: absolute;
+    color: red;
+    left: -25px;
+    top: -50px;
+    font-size: 5rem;
+
+}
+
+.left-container ul li:last-child{
+    border: transparent;
+}
+
+.left-container ul li span:first-child{
+    font-weight: bold;
+    font-size: 2rem;
+}
+
+.nav-right{
+    padding: 3.5rem 0;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    font-size: 1.5rem;
+    width: 100%;
+}
+
+.right-container{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 60%;
+    align-items: start;
+    padding-top: 4rem;
+    gap: 2.5rem;
+}
+
+.right-container-header{
+    font-size: 5rem;
+}
+
+.right-container-body{
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+}
+
+.right-container-body hr{
+    height: 80%;
+}
+
+.right-container-body-first{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+
+.right-container-body-first img{
+    height: 150px;
+    width: 150px;
+    color: white;
+}
+
+.right-container-body-second{
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.right-container-body-second-container{
+    display: flex;
+    gap: 0.5rem;
+    justify-content: start;
+    align-items: center;
+}
+
+.right-container-body-second-container i{
+    font-size: 2rem;
+    color: bisque;
+}
+
+.right-container-body-second-text{
+    display: flex;
+    flex-direction: column;
+}
+
+.right-container-footer{
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.right-container-footer h3{
+    font-size: 3rem;
+    color: blanchedalmond;
+}
+
+.right-container-footer-second{
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.right-container-footer-second div{
+    display: flex;
+    gap: 0.2rem;
+    font-size: 1.5rem;
+}
+
+.right-container-footer button{
+    background-color: bisque;
+    opacity: 0.8;
+    border: none;
+    border-radius: 5px;
+    padding: 1rem 1.5rem;
+}

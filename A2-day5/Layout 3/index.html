@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aurora | 2025 Winter Drop</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;800&display=swap');
+
+        :root {
+            --bg-color: #050a0f;
+            --card-bg: #0b1219;
+            --border-color: #1a222c;
+            --text-main: #ffffff;
+            --text-muted: #88929d;
+            --accent-blue: #3498db;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            padding: 40px;
+            line-height: 1.4;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Header Styles */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 40px;
+        }
+
+        .header-left .date {
+            font-size: 12px;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .header-left h1 {
+            font-size: 64px;
+            font-weight: 800;
+            letter-spacing: -2px;
+            text-transform: uppercase;
+            line-height: 1;
+        }
+
+        .header-center ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 10px;
+        }
+
+        .header-right {
+            margin-top: 10px;
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-size: 12px;
+            cursor: pointer;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.3s;
+        }
+
+        .filter-btn:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        /* Layout Grids */
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.8fr 1fr 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .bottom-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        /* Product Cards */
+        .product-card {
+            background: var(--card-bg);
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            position: relative;
+            transition: transform 0.4s ease, border-color 0.4s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            border-color: #333;
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .card-info {
+            padding: 20px;
+            background: linear-gradient(to top, rgba(5, 10, 15, 0.95), rgba(5, 10, 15, 0.7));
+            backdrop-filter: blur(12px);
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+        }
+
+        .card-info h3 {
+            font-size: 14px;
+            margin-bottom: 4px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .card-info p {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .card-info .price {
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        /* Hero Card Special Treatment */
+        .hero-card {
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .hero-card img {
+            width: 100%;
+            height: 100%;
+            min-height: 450px;
+            object-fit: cover;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            bottom: 40px;
+            right: 40px;
+            text-align: right;
+            text-shadow: 0 5px 15px rgba(0,0,0,0.5);
+        }
+
+        .hero-overlay h2 {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .add-to-cart {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 15px;
+        }
+
+        .btn-circle {
+            width: 45px;
+            height: 45px;
+            border: 1px solid white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-circle:hover {
+            background: white;
+            color: black;
+        }
+
+        .cart-details small {
+            display: block;
+            font-size: 10px;
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+
+        /* Feature Bar Footer */
+        .features-bar {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 40px;
+            background: rgba(255,255,255,0.02);
+        }
+
+        .feature-item {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            border-right: 1px solid var(--border-color);
+            padding: 0 25px;
+        }
+
+        .feature-item:last-child {
+            border-right: none;
+        }
+
+        .feature-item strong {
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        .feature-item span {
+            color: var(--text-muted);
+            font-size: 11px;
+        }
+
+        /* Footer Nav */
+        footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 50px;
+            font-size: 11px;
+            color: var(--text-muted);
+            padding-bottom: 30px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 30px;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .footer-links span {
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .footer-links span:hover {
+            color: white;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 1100px) {
+            .hero-grid { grid-template-columns: 1fr 1fr; }
+            .bottom-grid { grid-template-columns: repeat(3, 1fr); }
+            header h1 { font-size: 40px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <div class="header-left">
+                <span class="date">2025 / WINTER DROP</span>
+                <h1>NEW COLLECTION</h1>
+            </div>
+            <div class="header-center">
+                <ul>
+                    <li>[ NEW COLLECTION ]</li>
+                    <li>[ LIMITED DROP ]</li>
+                    <li>[ WINTER 25 ]</li>
+                </ul>
+            </div>
+            <div class="header-right">
+                <button class="filter-btn">FILTERS <span>☰</span></button>
+            </div>
+        </header>
+
+        <main>
+            <!-- Top Featured Section -->
+            <section class="hero-grid">
+                <div class="hero-card">
+                    <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&q=80&w=1000" alt="Aurora Hero">
+                    <div class="hero-overlay">
+                        <h2>AURORA™</h2>
+                        <div class="add-to-cart">
+                            <div class="btn-circle">→</div>
+                            <div class="cart-details">
+                                <small>ADD TO CART</small>
+                                <strong>$1,999</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&fit=crop&q=80&w=800" alt="Aurora Silver">
+                    <div class="card-info">
+                        <h3>AURORA SILVER</h3>
+                        <p>Reflective Puffer Jacket</p>
+                        <span class="price">$1,999.99</span>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&q=80&w=800" alt="Orbit Silver">
+                    <div class="card-info">
+                        <h3>ORBIT SILVER</h3>
+                        <p>Holographic Puffer</p>
+                        <span class="price">$1,999.99</span>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&q=80&w=800" alt="Stealth Black">
+                    <div class="card-info">
+                        <h3>STEALTH BLACK</h3>
+                        <p>Heavy Down Puffer</p>
+                        <span class="price">$1,199.99</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Bottom Secondary Section -->
+            <section class="bottom-grid">
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1545591352-26417a753836?auto=format&fit=crop&q=80&w=800" alt="Glacier White">
+                    <div class="card-info">
+                        <h3>GLACIER WHITE</h3>
+                        <p>Insulated Puffer</p>
+                        <span class="price">$1,299.99</span>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&q=80&w=800" alt="Polar Gloss">
+                    <div class="card-info">
+                        <h3>POLAR GLOSS</h3>
+                        <p>Blue Puffer Jacket</p>
+                        <span class="price">$1,299.99</span>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&q=80&w=800" alt="Stealth Navy">
+                    <div class="card-info">
+                        <h3>STEALTH NAVY</h3>
+                        <p>Heavy Puffer Jacket</p>
+                        <span class="price">$1,199.99</span>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1520975916090-3105956dac52?auto=format&fit=crop&q=80&w=800" alt="Deepfield Blue">
+                    <div class="card-info">
+                        <h3>DEEPFIELD BLUE</h3>
+                        <p>Tech Puffer Jacket</p>
+                        <span class="price">$1,199.99</span>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?auto=format&fit=crop&q=80&w=800" alt="Polar Mist">
+                    <div class="card-info">
+                        <h3>POLAR MIST</h3>
+                        <p>White Puffer Jacket</p>
+                        <span class="price">$1,299.99</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <div class="features-bar">
+            <div class="feature-item">
+                <strong>PREMIUM INSULATION</strong>
+                <span>Built for extreme winter conditions.</span>
+            </div>
+            <div class="feature-item">
+                <strong>WATER RESISTANT</strong>
+                <span>Advanced fabric technology.</span>
+            </div>
+            <div class="feature-item">
+                <strong>ULTRA LIGHTWEIGHT</strong>
+                <span>Maximum warmth, minimal weight.</span>
+            </div>
+            <div class="feature-item">
+                <strong>LIMITED EDITION</strong>
+                <span>Exclusive designs. Limited quantities.</span>
+            </div>
+        </div>
+
+        <footer>
+            <div class="footer-left">
+                © 2025 AURORA™ ALL RIGHTS RESERVED
+            </div>
+            <div class="footer-links">
+                <span>Shop</span>
+                <span>Collections</span>
+                <span>About</span>
+                <span>Lookbook</span>
+                <span>Contact</span>
+            </div>
+            <div class="social-icons">
+                FOLLOW US: INSTAGRAM | TWITTER | TIKTOK
+            </div>
+        </footer>
+    </div>
+
+</body>
+</html>
+aurora_winter_collection.html
+Displaying aurora_winter_collection.html.
