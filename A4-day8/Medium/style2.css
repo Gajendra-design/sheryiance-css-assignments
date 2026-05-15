@@ -1,0 +1,92 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+}
+
+main {
+    height: 100%;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    grid-template-rows: repeat(4,1fr);
+    grid-template-areas:
+        "left-top hero hero right-top"
+        "left-top hero hero right-top"
+        "left-bottom hero hero right-bottom"
+        "left-bottom hero hero right-bottom"
+    ;
+    gap: 15px;
+    padding: 15px;
+}
+
+div{
+    border-radius: 25px;
+}
+
+.left-top {
+    background-color: #FF9F1C;
+    grid-area: left-top;
+}
+
+.left-bottom {
+    background-color: #2EC4B6;
+    grid-area: left-bottom;
+}
+
+.right-top {
+    background-color: #E71D36;
+    grid-area: right-top;
+}
+
+.right-bottom {
+    background-color: #011627;
+    grid-area: right-bottom;
+}
+
+.hero {
+    background-color: #F4A261;
+    grid-area: hero;
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    grid-template-rows: repeat(4,1fr);
+    grid-template-areas: 
+    "hero-top-left hero-top-right"
+    "hero-mid hero-mid"
+    "hero-mid hero-mid"
+    "hero-footer-left hero-footer-right"
+    ;
+    gap: 15px;
+    padding: 15px;
+}
+
+.hero-top-left {
+    background-color: #264653;
+    grid-area: hero-top-left;
+}
+
+.hero-top-right {
+    background-color: #2A9D8F;
+    grid-area: hero-top-right;
+}
+
+.hero-mid {
+    background-color: #E9C46A;
+    grid-area: hero-mid;
+}
+
+.hero-footer-left {
+    background-color: #8AB17D;
+    grid-area: hero-footer-left;
+}
+
+.hero-footer-right {
+    background-color: #B298DC;
+    grid-area: hero-footer-right;
+}

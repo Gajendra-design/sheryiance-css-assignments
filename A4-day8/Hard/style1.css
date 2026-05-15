@@ -1,0 +1,141 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100%;
+    width: 100%;
+}
+
+main {
+    height: 100%;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(5,1fr);
+    grid-template-rows: repeat(6,1fr);
+    grid-template-areas: 
+    "nav nav nav nav nav"
+    "hero hero hero hero hero"
+    "hero hero hero hero hero"
+    "hero hero hero hero hero"
+    "hero hero hero hero hero"
+    "footer footer footer footer footer";
+    gap: 15px;
+    padding: 15px;
+}
+
+div{
+    border-radius: 25px;
+}
+
+a{
+    text-decoration: none;
+    color: black;
+}
+
+.nav {
+    grid-area: nav;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px 45px;
+    border-bottom: 1px solid rgb(0, 0, 0,0.2);
+}
+
+.link{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 45px;
+}
+
+.icon{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.icon a i{
+    font-size: 1.5rem;
+}
+
+.icon a:last-child i{
+    background-color: black;
+    color: white;
+    border-radius: 50%;
+    padding: 10px;
+}
+
+.hero {
+    background-color: #9333EA;
+    grid-area: hero;
+    display: grid;
+    grid-template-columns: repeat(5,1fr);
+    /* grid-template-rows: repeat(4,1fr); */
+    grid-template-areas: 
+    "hero-top-left hero-top-mid hero-top-mid hero-top-mid hero-top-right"
+    "hero-mid-left1 hero-mid-left2 hero-mid-middel hero-mid-right1 hero-mid-right2"
+    "hero-mid-left1 hero-mid-left2 hero-mid-middel hero-mid-right1 hero-mid-right2"
+    "hero-bottom-left hero-bottom-left hero-bottom-left hero-bottom-right hero-bottom-right";
+    gap: 15px;
+    padding: 15px;
+}
+
+.hero-top-left {
+    background-color: #EF4444;
+    grid-area: hero-top-left;
+}
+
+.hero-top-mid {
+    background-color: #F59E0B;
+    grid-area: hero-top-mid;
+}
+
+.hero-top-right {
+    background-color: #10B981;
+    grid-area: hero-top-right;
+}
+
+.hero-mid-left1 {
+    grid-area: hero-mid-left1;
+    background-color: #14B8A6;
+}
+
+.hero-mid-left2 {
+    background-color: #06B6D4;
+    grid-area: hero-mid-left2;
+}
+
+.hero-mid-middel {
+    background-color: #6366F1;
+    grid-area: hero-mid-middel;
+}
+
+.hero-mid-right1 {
+    grid-area: hero-mid-right1;
+    background-color: #EC4899;
+}
+
+.hero-mid-right2 {
+    grid-area: hero-mid-right2;
+    background-color: #F43F5E;
+}
+
+.hero-bottom-left {
+    grid-area: hero-bottom-left;
+    background-color: #8B5CF6;
+}
+
+.hero-bottom-right {
+    grid-area: hero-bottom-right;
+    background-color: #D946EF;
+}
+
+.footer {
+    background-color: #64748B;
+    grid-area: footer;
+}
